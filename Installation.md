@@ -29,23 +29,23 @@ not been run: a changeset describing the release, and a release workflow with no
 `on: push` trigger at all — publishing is two deliberate `workflow_dispatch`
 steps (`version` opens a release pull request; `publish`, gated on a protected
 `npm` environment, uploads with npm provenance and refuses to run while any
-changeset is still pending). On top of that there is a real obstacle:
+changeset is still pending). On top of that there was a real obstacle, and it
+has been decided (ADR-011):
 
 - The unscoped name **`agentfuse` on npm belongs to somebody else.** It was
   registered on 2026-03-07 at version 0.0.1, described as "Intelligent LLM agent
   cost optimization runtime. Coming soon." A `npm publish --dry-run` of this
-  repository's CLI package fails on it.
-- The **`@agentfuse` scope is free** (`@agentfuse/core` returns 404), so
-  `@agentfuse/core`, `@agentfuse/proxy` and `@agentfuse/embeddings-local` have
-  no obstacle at all.
-- The published name of the CLI is therefore **an open product decision**. The
-  candidates that have been checked are `@agentfuse/cli`, `agent-fuse` and
-  `agentfuse-cli`; claiming the existing name through npm's dispute process is
-  the fourth. Whichever is chosen, the **command** stays `agentfuse`, because the
-  `bin` field is independent of the package name.
+  repository's CLI package failed on it.
+- The **`@agentfuse` scope is free** (`@agentfuse/core` returns 404), and the
+  other three packages already live in it.
+- So the CLI is published as **`@agentfuse/cli`**. The package name is
+  `@agentfuse/cli`; the command it installs is **`agentfuse`**, because the
+  `bin` field is independent of the package name. For a global install that
+  means `npm i -g @agentfuse/cli`, after which you type `agentfuse …`.
 
-So every `npx agentfuse …` line in this wiki and in the README describes the
-intended shape of the command. Today, use route 1 below.
+Every `npx @agentfuse/cli …` line in this wiki and in the README is the shape of
+the command once the release is cut. It has not been cut yet, so today use
+route 1 below.
 
 ## Three ways to get it
 
@@ -77,18 +77,18 @@ alias agentfuse="node $PWD/packages/cli/dist/main.js"
 ### 2. `npx`, once a release exists — the intended shape
 
 ```sh
-npx agentfuse init
-npx agentfuse wrap --name filesystem -- \
+npx @agentfuse/cli init
+npx @agentfuse/cli wrap --name filesystem -- \
   npx -y @modelcontextprotocol/server-filesystem /srv/projects
 ```
 
 This is what the README's quickstart assumes. It will not work until the release
-and the name decision above land.
+is published.
 
 ### 3. Global install — also once published
 
 ```sh
-npm install -g agentfuse
+npm install -g @agentfuse/cli
 agentfuse --version
 ```
 
@@ -182,7 +182,7 @@ it.
 | Extra on linux/x64, unless skipped | **236 MB** of CUDA runtime, from nuget.org, never loaded |
 
 `onnxruntime-node` ships every platform's binaries in one tarball with no
-per-platform `optionalDependencies` to narrow it down. A 300 MB `npx agentfuse`
+per-platform `optionalDependencies` to narrow it down. A 300 MB `npx @agentfuse/cli`
 would end adoption for a tool whose whole pitch is a frictionless drop-in — so
 the runtime lives in a companion package, and the CLI finds it with a dynamic
 `import()` at runtime. A test fails the build if `@agentfuse/embeddings-local`
@@ -368,7 +368,7 @@ the three shapes you will actually need:
     "filesystem": {
       "command": "npx",
       "args": [
-        "-y", "agentfuse", "wrap",
+        "-y", "@agentfuse/cli", "wrap",
         "--name", "filesystem",
         "--policy", "/absolute/path/to/fusepolicy.yaml",
         "--",
@@ -379,7 +379,7 @@ the three shapes you will actually need:
 }
 ```
 
-From a clone today, replace `"command": "npx"` and the `"-y", "agentfuse"` pair
+From a clone today, replace `"command": "npx"` and the `"-y", "@agentfuse/cli"` pair
 with `"command": "node"` and the absolute path to
 `packages/cli/dist/main.js`.
 

@@ -4,15 +4,17 @@ Not a wish list. Every item here is either a recorded P1 from the product
 requirements or something the build explicitly deferred and wrote down. Each one
 says **why it is not in v0.1.0** and **what it would take**.
 
-Nothing on this page has a date. Two things on it have blocking dependencies on
-decisions that have not been made yet, and those are marked as such.
+Nothing on this page has a date. Where an item depends on a decision, the page
+says so; the one that blocked the release, the CLI's published name, is now
+decided.
 
 ---
 
 ## The release blocker: the CLI's published name
 
-**v0.1.0 is prepared and has not been published.** Everything else on this page is
-downstream of one unresolved product decision.
+**Decided (ADR-011): the CLI is published as `@agentfuse/cli`.** The command it
+installs stays `agentfuse`. **v0.1.0 is prepared and still waiting to be
+published.**
 
 `npm publish --dry-run` passed cleanly for the three scoped packages and failed
 for the fourth:
@@ -25,26 +27,28 @@ published version 0.0.1 is higher than the new version 0.0.0.
 **The unscoped name `agentfuse` belongs to somebody else on npm.** Registered
 2026-03-07, version 0.0.1, described as *"Intelligent LLM agent cost optimization
 runtime. Coming soon."* — a placeholder squatting an adjacent problem space. The
-`@agentfuse` **scope is free** (`@agentfuse/core` returns 404), so
-`@agentfuse/core`, `@agentfuse/proxy` and `@agentfuse/embeddings-local` have no
-obstacle at all. The blocker is only the unscoped CLI name.
+`@agentfuse` **scope is free** (`@agentfuse/core` returned 404), so
+`@agentfuse/core`, `@agentfuse/proxy` and `@agentfuse/embeddings-local` had no
+obstacle at all. The blocker was only the unscoped CLI name.
 
-The measured alternatives:
+The alternatives that were measured, kept as a record:
 
-| Option | Registry status | What it costs |
+| Option | Registry status | Outcome |
 | --- | --- | --- |
-| `@agentfuse/cli` | scope is free | `npx @agentfuse/cli` is longer to type. **The command name stays `agentfuse` either way** — the `bin` field is independent of the package name, so everything written in the docs as `agentfuse wrap …` keeps working. |
-| `agent-fuse` | free | Unscoped and short; the hyphen breaks readability and invites the wrong spelling. |
-| `agentfuse-cli` | free | Unscoped; `npx agentfuse-cli`. |
-| Dispute the name | unknown | npm's dispute process. Neither the outcome nor the timeline is guaranteed. |
+| `@agentfuse/cli` | scope is free | **Chosen.** `npx @agentfuse/cli` is longer to type. The command name stays `agentfuse` — the `bin` field is independent of the package name, so everything written in the docs as `agentfuse wrap …` keeps working. |
+| `agent-fuse` | free | Rejected: the hyphen breaks readability and invites the wrong spelling. |
+| `agentfuse-cli` | free | Rejected: unscoped, outside the scope the sibling packages share. |
+| Dispute the name | unknown | Rejected: neither the outcome nor the timeline is guaranteed. |
 
-**Nothing in the repository assumes an answer.** `packages/cli/package.json` still
-says `agentfuse` and all four versions are still `0.0.0`. That is deliberate: the
-name is a product decision and belongs in `.ssot` before it is in a manifest.
+What changes for a reader: the line that downloads the package now names
+`@agentfuse/cli` (`npx @agentfuse/cli wrap …`), and a global install is
+`npm i -g @agentfuse/cli`.
+After that the command is `agentfuse` again. Telemetry's `service.name`, the
+`.agentfuse/` directories, the `[agentfuse]` log prefix and the `AGENTFUSE_*`
+environment variables do not change: they name the product, not the package.
 
-**`changeset version` must not be run before the decision is made.** Once it is,
-three things follow: the decision goes into `.ssot`, then
-`packages/cli/package.json`, then every `npx` line in the README and this wiki.
+**What is still pending.** Nothing has been published. The release itself, and
+the removal of the "not published to npm yet" notes, wait for the publish step.
 
 ---
 
@@ -70,7 +74,7 @@ effort:
 - And the CLI could not have written it: `createBridge` wants a pre-connected
   `Client`, `createMcpHandler` lives in `@modelcontextprotocol/server`, and the
   CLI's declared dependency list is pinned by a test to four packages — the list
-  `npx agentfuse` downloads.
+  `npx @agentfuse/cli` downloads.
 
 **What it would take.** The entry point's home is already decided:
 `packages/proxy/src/http-serve.ts`, not the CLI, because the serving entry is
@@ -90,7 +94,7 @@ per HTTP request would *look* like it worked and would cost a process spawn per
 tool call.
 
 `@modelcontextprotocol/node` also gets reconsidered here. It was rejected for P0
-because it pulls `@hono/node-server` into the tree `npx agentfuse` downloads; on
+because it pulls `@hono/node-server` into the tree `npx @agentfuse/cli` downloads; on
 the day the gateway is built, the dependency belongs to the proxy package, not the
 CLI, and the calculation changes.
 

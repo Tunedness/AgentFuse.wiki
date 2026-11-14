@@ -389,13 +389,14 @@ Things worth knowing before you touch the release path:
   confirms no tarball carries `.test.`, `src/testing/`, `.map`, `.tsbuildinfo`,
   `.onnx` or `bench/`.
 
-### Before any release: the name is not settled
+### Before any release: the name is decided, the release is pending
 
-**`changeset version` should not be run until the CLI's published name is
-decided.** The unscoped npm name `agentfuse` belongs to somebody else, the
-`@agentfuse` scope is free, and nothing in the repository currently assumes an
-answer — all four manifests still say `0.0.0`. [Roadmap](Roadmap) has the measured
-alternatives and what each one costs.
+**The CLI's published name is decided (ADR-011): `@agentfuse/cli`.** The unscoped
+npm name `agentfuse` belongs to somebody else, so the CLI ships in the
+`@agentfuse` scope with its three siblings; the command it installs stays
+`agentfuse`. The name no longer blocks anything. What remains is the release
+steps themselves: nothing has been published yet. [Roadmap](Roadmap) keeps the
+measured alternatives as a record.
 
 The release path was also verified end to end once already, from outside the
 repository: all four packages were `npm pack`ed, installed into a directory that

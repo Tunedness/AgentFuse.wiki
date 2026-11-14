@@ -20,16 +20,13 @@ stderr, or a `loop_detection` event if you turn on telemetry. See
 
 ## Where the project actually stands
 
-> **v0.1.0 is prepared but not published to npm.** Every `npx agentfuse …`
+> **v0.1.0 is prepared but not published to npm.** Every `npx @agentfuse/cli …`
 > command in this wiki describes the intended shape of the tool, not something
-> you can run today. There are two reasons: no release has been cut, and the
-> unscoped npm name `agentfuse` belongs to somebody else — registered
-> 2026-03-07, version 0.0.1, described as "Intelligent LLM agent cost
-> optimization runtime. Coming soon." The `@agentfuse` scope is free, so the
-> three scoped packages have no obstacle; the published name of the CLI is an
-> open decision. **To try it today: clone, `npm install && npm run build`, and
-> run `node packages/cli/dist/main.js`.** See [Installation](Installation) for
-> the whole picture.
+> you can run today: no release has been cut. The CLI's published name is
+> decided (ADR-011): the package is `@agentfuse/cli` and the command it
+> installs is `agentfuse`. **To try it today: clone,
+> `npm install && npm run build`, and run `node packages/cli/dist/main.js`.**
+> See [Installation](Installation) for the whole picture.
 
 ## The headline numbers, as measured
 

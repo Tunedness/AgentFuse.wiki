@@ -388,7 +388,7 @@ In an MCP client's configuration:
     "reports": {
       "command": "npx",
       "args": [
-        "-y", "agentfuse", "wrap",
+        "-y", "@agentfuse/cli", "wrap",
         "--name", "reports",
         "--request-timeout", "600000",
         "--", "node", "/absolute/path/to/server.js"

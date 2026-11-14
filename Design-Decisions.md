@@ -192,7 +192,7 @@ thesis, and tool-call contents can be sensitive. So the embedding runs locally.
 "embedded ~100 MB model". It was wrong by a factor of three:
 `onnxruntime-node@1.30.0` ships **every** platform's binaries in one tarball with
 no per-platform `optionalDependencies` — 113.5 MB compressed, **292 MB unpacked**
-(`dist.unpackedSize = 301068136`). A 300 MB `npx agentfuse` ends adoption for a
+(`dist.unpackedSize = 301068136`). A 300 MB `npx @agentfuse/cli` ends adoption for a
 tool whose entire pitch is a frictionless drop-in.
 
 Then, in phase 4, the estimate was short *again*, inside the companion package
@@ -378,7 +378,7 @@ and `ToolCallGuardOptions.resolveSessionId` is reachable only from a serving ent
 *inside* the proxy (`StdioWrapOptions` does not surface it). Standing up a guarded
 HTTP gateway from inside `packages/cli` would have meant widening the CLI's
 dependency list with `@modelcontextprotocol/*` — and that list is what
-`npx agentfuse` downloads, deliberately held to four packages.
+`npx @agentfuse/cli` downloads, deliberately held to four packages.
 
 **Decision.** In P0 `agentfuse serve` **is not** a guarded MCP gateway and does
 not behave as though it were. What it does: binds the HTTP endpoint (default
@@ -401,7 +401,7 @@ the bridge rather than replacing it — a handler substitution, not a rewrite.
 **This narrows ADR-005 in one place.** ADR-005 also listed
 `@modelcontextprotocol/node` alongside the base packages, but that package pulls
 `@hono/node-server` in transitively. Rather than put a web framework into the tree
-`npx agentfuse` downloads — in a security-adjacent tool, for P0 groundwork only —
+`npx @agentfuse/cli` downloads — in a security-adjacent tool, for P0 groundwork only —
 the bridge was hand-written; Node ≥ 20 carries `Request`, `Response` and
 `ReadableStream` as globals. `@modelcontextprotocol/node` gets reconsidered in P1
 with the gateway entry, and on that day the dependency belongs to the proxy
@@ -507,7 +507,7 @@ operator's free prose to reach a collector.
 official OTel stack was measured: `@opentelemetry/semantic-conventions` is 12 MB
 on its own, `@opentelemetry/api` 1 MB, plus `sdk-trace-node`,
 `exporter-trace-otlp-http`, `otlp-transformer` and their dependencies. ADR-003's
-reasoning about `onnxruntime-node` applies verbatim: the tree `npx agentfuse`
+reasoning about `onnxruntime-node` applies verbatim: the tree `npx @agentfuse/cli`
 downloads must not swell for a feature that is off by default.
 
 **Decision.** OTLP export is written without the OTel SDK, producing OTLP/HTTP's

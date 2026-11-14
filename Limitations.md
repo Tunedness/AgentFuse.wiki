@@ -485,12 +485,12 @@ platform's Control Plane rather than here. See [Roadmap](Roadmap).
 
 ### 16. v0.1.0 is prepared but not published to npm
 
-Every `npx agentfuse …` line in this wiki describes the intended shape of the
+Every `npx @agentfuse/cli …` line in this wiki describes the intended shape of the
 command rather than something you can run today. To try it now: clone,
 `npm install && npm run build`, and run `node packages/cli/dist/main.js`.
 
 [Installation](Installation) is the authoritative page for this, including the
-naming question behind it. It is not repeated here.
+naming decision behind it (`@agentfuse/cli`, ADR-011). It is not repeated here.
 
 ---
 

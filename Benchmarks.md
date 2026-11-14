@@ -21,7 +21,7 @@ from somewhere else, that is said.
 ```sh
 npm install
 npm run build
-npx agentfuse models install          # or: node packages/cli/dist/main.js models install
+npx @agentfuse/cli models install          # or: node packages/cli/dist/main.js models install
 
 npm run bench:corpus     --workspace @agentfuse/bench   # regenerate corpus.jsonl
 npm run bench:detection  --workspace @agentfuse/bench

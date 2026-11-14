@@ -230,7 +230,7 @@ loop_detection:
 - `@agentfuse/embeddings-local is installed but does not export createEmbeddingProvider`
   — a **version mismatch**, not a missing install. "Install it" and "upgrade it"
   are different instructions, so they get different text. Fix:
-  `npm install @agentfuse/embeddings-local@latest agentfuse@latest`.
+  `npm install @agentfuse/embeddings-local@latest @agentfuse/cli@latest`.
 - `loop_detection.semantic.provider is openai, and this build has no backend for it`
   — `openai` is in the schema because API embedding remains an option, but no
   backend for it ships in v0.1.0. Set the provider to `local` or `none`.
@@ -274,7 +274,7 @@ relied on there.** Name the policy explicitly, in `args` or in `env`:
   "mcpServers": {
     "filesystem": {
       "command": "npx",
-      "args": ["-y", "agentfuse", "wrap", "--name", "filesystem",
+      "args": ["-y", "@agentfuse/cli", "wrap", "--name", "filesystem",
                "--policy", "/absolute/path/to/fusepolicy.yaml",
                "--", "npx", "-y", "@modelcontextprotocol/server-filesystem", "/srv"]
     }
@@ -718,7 +718,7 @@ The remaining cost is the one the decision record already accepted:
 `onnxruntime-node` is **113.5 MB compressed and 292 MB unpacked**, because it
 ships every platform's binaries in one tarball with no per-platform
 `optionalDependencies` to narrow it down. That is the entire reason the embedding
-runtime is an optional companion package rather than part of `npx agentfuse`.
+runtime is an optional companion package rather than part of `npx @agentfuse/cli`.
 
 ---
 
