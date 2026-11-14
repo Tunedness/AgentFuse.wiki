@@ -42,8 +42,8 @@ validate the document as you type:
 ```
 
 That URL is the schema's declared `$id`. The same document also ships inside the
-`@agentfuse/core` package as an export
-(`@agentfuse/core/schemas/fusepolicy.v1.schema.json`) and lives in the
+`@tunedness/agentfuse-core` package as an export
+(`@tunedness/agentfuse-core/schemas/fusepolicy.v1.schema.json`) and lives in the
 repository at `packages/core/schemas/fusepolicy.v1.schema.json`. If your editor
 cannot fetch the remote copy, point the `$schema=` at the local file instead —
 it is byte-identical, because CI regenerates and compares it.
@@ -381,7 +381,7 @@ that is a plain repeat and belongs to `exact_repeat`.
 
 The tier that catches the loop which changes shape every turn and makes no
 progress. It requires the optional
-[`@agentfuse/embeddings-local`](https://github.com/Tunedness/AgentFuse/tree/main/packages/embeddings-local)
+[`@tunedness/agentfuse-embeddings-local`](https://github.com/Tunedness/AgentFuse/tree/main/packages/embeddings-local)
 package; the deterministic tier is fully functional without it.
 
 | Key | Type | Default | What it does |

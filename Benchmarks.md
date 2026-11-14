@@ -21,11 +21,11 @@ from somewhere else, that is said.
 ```sh
 npm install
 npm run build
-npx @agentfuse/cli models install          # or: node packages/cli/dist/main.js models install
+npx @tunedness/agentfuse models install          # or: node packages/cli/dist/main.js models install
 
-npm run bench:corpus     --workspace @agentfuse/bench   # regenerate corpus.jsonl
-npm run bench:detection  --workspace @agentfuse/bench
-npm run bench:latency    --workspace @agentfuse/bench
+npm run bench:corpus     --workspace @tunedness/agentfuse-bench   # regenerate corpus.jsonl
+npm run bench:detection  --workspace @tunedness/agentfuse-bench
+npm run bench:latency    --workspace @tunedness/agentfuse-bench
 ```
 
 Both benchmarks need the local embedder. The detection run refuses to start

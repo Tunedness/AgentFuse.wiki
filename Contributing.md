@@ -30,7 +30,7 @@ ONNXRUNTIME_NODE_INSTALL=skip npm install
 npm run build
 ```
 
-`@agentfuse/embeddings-local` depends on `onnxruntime-node`, whose postinstall
+`@tunedness/agentfuse-embeddings-local` depends on `onnxruntime-node`, whose postinstall
 reads a per-platform manifest. The `linux/x64` entry asks for `cuda12`, and those
 binaries are deliberately absent from the npm tarball — so every plain
 `npm install` there fetches `Microsoft.ML.OnnxRuntime.Gpu.Linux` from nuget.org:
@@ -219,7 +219,7 @@ Two related habits in the same area:
   is the bug.
 - **There is an ONNX-free embedding double**, and it is why CI can exercise the
   semantic path with nothing installed. `HashingProvider`, exported from
-  `@agentfuse/core/testing`, hashes character trigrams into fixed buckets and
+  `@tunedness/agentfuse-core/testing`, hashes character trigrams into fixed buckets and
   normalizes. It is explicitly **not** an embedding model and must never be
   configured as a production provider — it lives on the `testing` subpath for the
   same reason `FakeClock` does. Its own honesty is tested separately (the "behaves
@@ -292,9 +292,9 @@ and the latency harness. They run separately from `npm test`, because they need 
 23 MB model and minutes rather than seconds:
 
 ```sh
-npm run bench:corpus     --workspace @agentfuse/bench
-npm run bench:detection  --workspace @agentfuse/bench
-npm run bench:latency    --workspace @agentfuse/bench
+npm run bench:corpus     --workspace @tunedness/agentfuse-bench
+npm run bench:detection  --workspace @tunedness/agentfuse-bench
+npm run bench:latency    --workspace @tunedness/agentfuse-bench
 ```
 
 `bench.yml` runs both on `main` and on pull requests that touch any package's
@@ -339,7 +339,7 @@ somebody's agent, the gap between those two sentences is where the last look
 happens.
 
 **Changesets**, with independent per-package versions (`fixed: []`,
-`linked: []`, `@agentfuse/bench` ignored). A change that should appear in a
+`linked: []`, `@tunedness/agentfuse-bench` ignored). A change that should appear in a
 release note gets a changeset:
 
 ```sh
@@ -391,11 +391,12 @@ Things worth knowing before you touch the release path:
 
 ### Before any release: the name is decided, the release is pending
 
-**The CLI's published name is decided (ADR-011): `@agentfuse/cli`.** The unscoped
-npm name `agentfuse` belongs to somebody else, so the CLI ships in the
-`@agentfuse` scope with its three siblings; the command it installs stays
-`agentfuse`. The name no longer blocks anything. What remains is the release
-steps themselves: nothing has been published yet. [Roadmap](Roadmap) keeps the
+**The CLI's published name is decided (ADR-012, which replaced ADR-011):
+`@tunedness/agentfuse`.** The unscoped npm name `agentfuse` belongs to somebody
+else, and so does the `@agentfuse` scope, so every package ships in the
+`@tunedness` scope; the command the CLI installs stays `agentfuse`. The name no
+longer blocks anything. What remains is the release steps themselves: nothing
+has been published yet. [Roadmap](Roadmap) keeps the
 measured alternatives as a record.
 
 The release path was also verified end to end once already, from outside the

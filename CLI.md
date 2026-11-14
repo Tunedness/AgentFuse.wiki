@@ -674,10 +674,10 @@ Downloads the local embedding model the semantic loop detector uses.
                    loop_detection.semantic.model, or Xenova/all-MiniLM-L6-v2.
   --policy <path>  The policy to read that from.
 
-Requires @agentfuse/embeddings-local, which AgentFuse deliberately does not
+Requires @tunedness/agentfuse-embeddings-local, which AgentFuse deliberately does not
 depend on — it carries ~301 MB of ONNX runtime binaries. Install it first:
 
-  npm install @agentfuse/embeddings-local
+  npm install @tunedness/agentfuse-embeddings-local
 
 The deterministic loop rules — exact repeats, error repeats, short cycles —
 need none of this and work on a plain install.
@@ -704,7 +704,7 @@ checked against a pinned sha256 before it is moved into place, and a model id
 that is not in the pinned table is refused outright — "we have no digest, so skip
 verification" is not a gate.
 
-Exit `0` on success, `4` when `@agentfuse/embeddings-local` is absent or does not
+Exit `0` on success, `4` when `@tunedness/agentfuse-embeddings-local` is absent or does not
 export `installModel`, `70` when the download itself fails:
 
 ```
@@ -752,7 +752,7 @@ Where the codes come from in practice:
   unrecognised key, a value out of range, an unresolvable anchor, an empty file,
   a top-level list instead of a mapping.
 - **`4`** — `loop_detection.semantic.provider: local` under `mode: enforce` with
-  `@agentfuse/embeddings-local` absent (or installed without the expected
+  `@tunedness/agentfuse-embeddings-local` absent (or installed without the expected
   exports), `provider: openai` under `enforce` at all, and `models install`
   without the companion package. Under `mode: warn` all of those are warnings
   and the run continues on the deterministic rules.
@@ -769,9 +769,9 @@ Where the codes come from in practice:
 | `AGENTFUSE_APPROVAL_SOCKET` | the CLI | Absolute path for the approval socket. Rung 1 of the three above. |
 | `XDG_RUNTIME_DIR` | the CLI | Rung 2 of the socket path: `$XDG_RUNTIME_DIR/agentfuse/approvals.sock`. |
 | `HOME` | the CLI | Rung 3 of the socket path: `$HOME/.agentfuse/approvals.sock`. With neither this nor `XDG_RUNTIME_DIR` set to an absolute path, the CLI gateway cannot be opened and says so. |
-| `AGENTFUSE_CACHE_DIR` | `@agentfuse/embeddings-local` | Where the model cache lives. First choice — it exists for containers and CI, where the home directory is often not the thing that survives between runs. |
-| `XDG_CACHE_HOME` | `@agentfuse/embeddings-local` | Second choice for the cache, before `~/.cache`. |
-| `AGENTFUSE_OFFLINE` | `@agentfuse/embeddings-local` | `1` forbids every download — as a wall, before any socket is opened, with a message naming both the variable and the path it wanted. |
+| `AGENTFUSE_CACHE_DIR` | `@tunedness/agentfuse-embeddings-local` | Where the model cache lives. First choice — it exists for containers and CI, where the home directory is often not the thing that survives between runs. |
+| `XDG_CACHE_HOME` | `@tunedness/agentfuse-embeddings-local` | Second choice for the cache, before `~/.cache`. |
+| `AGENTFUSE_OFFLINE` | `@tunedness/agentfuse-embeddings-local` | `1` forbids every download — as a wall, before any socket is opened, with a message naming both the variable and the path it wanted. |
 | `ONNXRUNTIME_NODE_INSTALL` | npm, **at install time** | `skip` avoids `onnxruntime-node`'s postinstall fetch. On linux/x64 that postinstall downloads a large CUDA runtime from nuget.org that AgentFuse never loads — the session is pinned to `executionProviders: ['cpu']`. This repository's CI sets it workflow-wide. |
 
 One more variable exists for the test suite rather than for operators:

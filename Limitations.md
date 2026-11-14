@@ -220,7 +220,7 @@ v0.1.0.
 
 ### 7. The semantic tier costs a deliberate second install step
 
-**What it is.** The semantic tier needs `@agentfuse/embeddings-local`, which no
+**What it is.** The semantic tier needs `@tunedness/agentfuse-embeddings-local`, which no
 published AgentFuse package depends on. Installing it is not free.
 
 **How it was found.** Measured in phase 4, and it changed ADR-003 twice.
@@ -485,12 +485,12 @@ platform's Control Plane rather than here. See [Roadmap](Roadmap).
 
 ### 16. v0.1.0 is prepared but not published to npm
 
-Every `npx @agentfuse/cli …` line in this wiki describes the intended shape of the
+Every `npx @tunedness/agentfuse …` line in this wiki describes the intended shape of the
 command rather than something you can run today. To try it now: clone,
 `npm install && npm run build`, and run `node packages/cli/dist/main.js`.
 
 [Installation](Installation) is the authoritative page for this, including the
-naming decision behind it (`@agentfuse/cli`, ADR-011). It is not repeated here.
+naming decision behind it (`@tunedness/agentfuse`, ADR-012). It is not repeated here.
 
 ---
 

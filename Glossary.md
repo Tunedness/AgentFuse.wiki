@@ -181,7 +181,7 @@ the threshold leaves a verdict the *next* call consumes — detection is one tur
 late by design. Two axes rather than one because on similarity alone the
 positives sat *below* the negatives: page 1 versus page 2 of a paginated search
 scores 0.9971, while a genuinely reworded retry scores 0.9791. Requires the
-optional `@agentfuse/embeddings-local` package. → [Loop-Detection](Loop-Detection),
+optional `@tunedness/agentfuse-embeddings-local` package. → [Loop-Detection](Loop-Detection),
 [Installation](Installation)
 
 ### Session

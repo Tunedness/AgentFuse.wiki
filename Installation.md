@@ -30,20 +30,23 @@ not been run: a changeset describing the release, and a release workflow with no
 steps (`version` opens a release pull request; `publish`, gated on a protected
 `npm` environment, uploads with npm provenance and refuses to run while any
 changeset is still pending). On top of that there was a real obstacle, and it
-has been decided (ADR-011):
+has been decided (ADR-011, replaced by ADR-012):
 
 - The unscoped name **`agentfuse` on npm belongs to somebody else.** It was
   registered on 2026-03-07 at version 0.0.1, described as "Intelligent LLM agent
   cost optimization runtime. Coming soon." A `npm publish --dry-run` of this
   repository's CLI package failed on it.
-- The **`@agentfuse` scope is free** (`@agentfuse/core` returns 404), and the
-  other three packages already live in it.
-- So the CLI is published as **`@agentfuse/cli`**. The package name is
-  `@agentfuse/cli`; the command it installs is **`agentfuse`**, because the
-  `bin` field is independent of the package name. For a global install that
-  means `npm i -g @agentfuse/cli`, after which you type `agentfuse …`.
+- **Do not install `@agentfuse/*` packages from npm.** That scope is not this
+  project's: npm refused to create the `agentfuse` organization ("The
+  organization name 'agentfuse' is not available."), because it belongs to
+  somebody else (ADR-012).
+- So every package moved to the `@tunedness` scope, and the CLI is published as
+  **`@tunedness/agentfuse`**. The package is `@tunedness/agentfuse`; the command
+  it installs is **`agentfuse`**, because the `bin` field is independent of the
+  package name. For a global install that means
+  `npm i -g @tunedness/agentfuse`, after which you type `agentfuse …`.
 
-Every `npx @agentfuse/cli …` line in this wiki and in the README is the shape of
+Every `npx @tunedness/agentfuse …` line in this wiki and in the README is the shape of
 the command once the release is cut. It has not been cut yet, so today use
 route 1 below.
 
@@ -68,7 +71,7 @@ alias agentfuse="node $PWD/packages/cli/dist/main.js"
 
 > **On linux/x64, run `ONNXRUNTIME_NODE_INSTALL=skip npm install` instead.**
 > A workspace install installs *every* package, and
-> `@agentfuse/embeddings-local` depends on `onnxruntime-node` — whose postinstall
+> `@tunedness/agentfuse-embeddings-local` depends on `onnxruntime-node` — whose postinstall
 > downloads a 236 MB CUDA runtime on linux/x64 that AgentFuse never loads. This
 > applies even if you never intend to use the semantic tier. Details in
 > [The optional semantic tier](#the-optional-semantic-tier) below; the
@@ -77,8 +80,8 @@ alias agentfuse="node $PWD/packages/cli/dist/main.js"
 ### 2. `npx`, once a release exists — the intended shape
 
 ```sh
-npx @agentfuse/cli init
-npx @agentfuse/cli wrap --name filesystem -- \
+npx @tunedness/agentfuse init
+npx @tunedness/agentfuse wrap --name filesystem -- \
   npx -y @modelcontextprotocol/server-filesystem /srv/projects
 ```
 
@@ -88,7 +91,7 @@ is published.
 ### 3. Global install — also once published
 
 ```sh
-npm install -g @agentfuse/cli
+npm install -g @tunedness/agentfuse
 agentfuse --version
 ```
 
@@ -143,7 +146,7 @@ policy it prints:
 
   reports          …/.agentfuse/reports
 
-  Note: the semantic tier needs @agentfuse/embeddings-local, which is not a
+  Note: the semantic tier needs @tunedness/agentfuse-embeddings-local, which is not a
   dependency of this CLI.
   Without it, mode: warn warns and continues on the deterministic rules;
   mode: enforce refuses to start.
@@ -174,7 +177,7 @@ it.
 
 | | |
 | --- | --- |
-| `@agentfuse/embeddings-local` itself | 29.3 kB packed, 86.8 kB unpacked, 22 files |
+| `@tunedness/agentfuse-embeddings-local` itself | 29.3 kB packed, 86.8 kB unpacked, 22 files |
 | `onnxruntime-node` | **113.5 MB compressed, 292 MB unpacked** (npm's own `unpackedSize` field reports 301 MB) |
 | `@huggingface/tokenizers` | 600 kB, zero dependencies |
 | Measured `node_modules` growth | 177 MB → 472 MB, i.e. **+295 MB** |
@@ -182,16 +185,16 @@ it.
 | Extra on linux/x64, unless skipped | **236 MB** of CUDA runtime, from nuget.org, never loaded |
 
 `onnxruntime-node` ships every platform's binaries in one tarball with no
-per-platform `optionalDependencies` to narrow it down. A 300 MB `npx @agentfuse/cli`
+per-platform `optionalDependencies` to narrow it down. A 300 MB `npx @tunedness/agentfuse`
 would end adoption for a tool whose whole pitch is a frictionless drop-in — so
 the runtime lives in a companion package, and the CLI finds it with a dynamic
-`import()` at runtime. A test fails the build if `@agentfuse/embeddings-local`
+`import()` at runtime. A test fails the build if `@tunedness/agentfuse-embeddings-local`
 ever appears in the CLI's dependencies.
 
 ### The linux/x64 trap
 
 ```sh
-ONNXRUNTIME_NODE_INSTALL=skip npm install @agentfuse/embeddings-local
+ONNXRUNTIME_NODE_INSTALL=skip npm install @tunedness/agentfuse-embeddings-local
 ```
 
 On linux/x64, `onnxruntime-node`'s postinstall script reads a per-platform
@@ -368,7 +371,7 @@ the three shapes you will actually need:
     "filesystem": {
       "command": "npx",
       "args": [
-        "-y", "@agentfuse/cli", "wrap",
+        "-y", "@tunedness/agentfuse", "wrap",
         "--name", "filesystem",
         "--policy", "/absolute/path/to/fusepolicy.yaml",
         "--",
@@ -379,7 +382,7 @@ the three shapes you will actually need:
 }
 ```
 
-From a clone today, replace `"command": "npx"` and the `"-y", "@agentfuse/cli"` pair
+From a clone today, replace `"command": "npx"` and the `"-y", "@tunedness/agentfuse"` pair
 with `"command": "node"` and the absolute path to
 `packages/cli/dist/main.js`.
 

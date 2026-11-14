@@ -745,7 +745,7 @@ and otherwise open an issue that describes the *shape* of the problem — the fi
 and the boundary — without a working exploit, and ask for a private channel.
 
 When you report, the things that make a fix fast are: the affected package
-(`@agentfuse/core`, `@agentfuse/proxy`, `agentfuse`, `@agentfuse/embeddings-local`),
+(`@tunedness/agentfuse-core`, `@tunedness/agentfuse-proxy`, `@tunedness/agentfuse`, `@tunedness/agentfuse-embeddings-local`),
 the mode (`wrap` or `serve`, `warn` or `enforce`), the relevant part of the
 policy file with secrets removed, and the diagnostic lines from stderr.
 

@@ -173,15 +173,15 @@ than a disabled one.
 
 ---
 
-## `loop_detection.semantic.provider is local, but @agentfuse/embeddings-local is not installed`
+## `loop_detection.semantic.provider is local, but @tunedness/agentfuse-embeddings-local is not installed`
 
 **Symptom, in `warn` mode** — a multi-line warning on stderr and the run
 continues:
 
 ```
-[agentfuse] loop_detection.semantic.provider is local, but @agentfuse/embeddings-local is not installed.
+[agentfuse] loop_detection.semantic.provider is local, but @tunedness/agentfuse-embeddings-local is not installed.
   <the underlying import error>
-  Install it with `npm install @agentfuse/embeddings-local`, then `agentfuse models install` to fetch Xenova/all-MiniLM-L6-v2.
+  Install it with `npm install @tunedness/agentfuse-embeddings-local`, then `agentfuse models install` to fetch Xenova/all-MiniLM-L6-v2.
   Or set loop_detection.semantic.provider: none to run on the deterministic rules alone — exact repeats, error repeats and short cycles all work without any model.
   Continuing in warn mode with the deterministic loop rules only.
 [agentfuse] {"event":"semantic_unavailable","mode":"warn"}
@@ -194,9 +194,9 @@ with the package absent, `exact_repeat` still trips on the third call.
 4**:
 
 ```
-agentfuse: loop_detection.semantic.provider is local, but @agentfuse/embeddings-local is not installed
+agentfuse: loop_detection.semantic.provider is local, but @tunedness/agentfuse-embeddings-local is not installed
   <the underlying import error>
-  Install it with `npm install @agentfuse/embeddings-local`, then `agentfuse models install` to fetch Xenova/all-MiniLM-L6-v2.
+  Install it with `npm install @tunedness/agentfuse-embeddings-local`, then `agentfuse models install` to fetch Xenova/all-MiniLM-L6-v2.
   Or set loop_detection.semantic.provider: none to run on the deterministic rules alone — …
   This is fatal in `mode: enforce` on purpose: you asked AgentFuse to break the circuit using a detector that is not here. It is a warning in `mode: warn`.
 ```
@@ -212,7 +212,7 @@ report.
 
 ```sh
 # Install the tier (see the size note below):
-ONNXRUNTIME_NODE_INSTALL=skip npm install @agentfuse/embeddings-local
+ONNXRUNTIME_NODE_INSTALL=skip npm install @tunedness/agentfuse-embeddings-local
 agentfuse models install
 ```
 
@@ -227,10 +227,10 @@ loop_detection:
 
 **Two neighbouring variants, with different messages on purpose:**
 
-- `@agentfuse/embeddings-local is installed but does not export createEmbeddingProvider`
+- `@tunedness/agentfuse-embeddings-local is installed but does not export createEmbeddingProvider`
   — a **version mismatch**, not a missing install. "Install it" and "upgrade it"
   are different instructions, so they get different text. Fix:
-  `npm install @agentfuse/embeddings-local@latest @agentfuse/cli@latest`.
+  `npm install @tunedness/agentfuse-embeddings-local@latest @tunedness/agentfuse@latest`.
 - `loop_detection.semantic.provider is openai, and this build has no backend for it`
   — `openai` is in the schema because API embedding remains an option, but no
   backend for it ships in v0.1.0. Set the provider to `local` or `none`.
@@ -274,7 +274,7 @@ relied on there.** Name the policy explicitly, in `args` or in `env`:
   "mcpServers": {
     "filesystem": {
       "command": "npx",
-      "args": ["-y", "@agentfuse/cli", "wrap", "--name", "filesystem",
+      "args": ["-y", "@tunedness/agentfuse", "wrap", "--name", "filesystem",
                "--policy", "/absolute/path/to/fusepolicy.yaml",
                "--", "npx", "-y", "@modelcontextprotocol/server-filesystem", "/srv"]
     }
@@ -605,7 +605,7 @@ and nothing else, so `agentfuse report last > incident.txt` is clean.
 
 ## The model download fails
 
-All of these come from `@agentfuse/embeddings-local`, and the download is written
+All of these come from `@tunedness/agentfuse-embeddings-local`, and the download is written
 as a **gate** rather than a convenience: the bytes on the other side are about to
 be handed to a native inference runtime, so they are treated as hostile.
 
@@ -695,7 +695,7 @@ Three files, about **23.7 MB** total: `onnx/model_quantized.onnx` (22,972,370 B)
 
 ## `npm install` pulled down 236 MB I did not ask for
 
-**Symptom.** Installing `@agentfuse/embeddings-local` on **linux/x64** downloads
+**Symptom.** Installing `@tunedness/agentfuse-embeddings-local` on **linux/x64** downloads
 a large file from `nuget.org`, outside any npm cache, on every install.
 
 **Why.** `onnxruntime-node`'s postinstall reads a per-platform manifest, and the
@@ -706,7 +706,7 @@ measured at **236,037,232 bytes** — for a GPU runtime **AgentFuse never loads.
 **What to do.** Skip it. It costs nothing at all:
 
 ```sh
-ONNXRUNTIME_NODE_INSTALL=skip npm install @agentfuse/embeddings-local
+ONNXRUNTIME_NODE_INSTALL=skip npm install @tunedness/agentfuse-embeddings-local
 ```
 
 Nothing is given up, because `session.ts` already pins
@@ -718,7 +718,7 @@ The remaining cost is the one the decision record already accepted:
 `onnxruntime-node` is **113.5 MB compressed and 292 MB unpacked**, because it
 ships every platform's binaries in one tarball with no per-platform
 `optionalDependencies` to narrow it down. That is the entire reason the embedding
-runtime is an optional companion package rather than part of `npx @agentfuse/cli`.
+runtime is an optional companion package rather than part of `npx @tunedness/agentfuse`.
 
 ---
 
@@ -883,7 +883,7 @@ There is **no exit 1.**
 | **0** | Success | A wrap that ended because the agent disconnected (`stdin` closed), or because `SIGINT`/`SIGTERM` arrived — the signal is forwarded to the child by name first. Also every successful `init`, `validate`, `report`, `approve`, `deny`, `models install`, and any `--help` or `--version`. |
 | **2** | Usage | An unknown command or flag (with a "did you mean" suggestion — the distance metric handles transpositions, so `--quite` suggests `--quiet`); `wrap` with no command after a bare `--`; a `--policy` or `AGENTFUSE_POLICY` path that does not exist; no policy found anywhere; `approve`/`deny` without `--reason`; an approval socket path over ~100 bytes; a non-absolute `AGENTFUSE_APPROVAL_SOCKET`. **Running `agentfuse` with no arguments also exits 2** — it prints usage, which is not a failure but is not a success either, and a script that ignores the code should not think it did something. A rejected verdict (`no call is waiting for approval …`) exits 2 too. |
 | **3** | Invalid policy | The file exists and does not validate: a misspelled key, a value out of range, a bad duration, a rule with no `action`, malformed YAML, or an unreadable file. Every problem is printed with the file, the line, the column and the key. |
-| **4** | A configured capability is not installed | `loop_detection.semantic.provider: local` in `mode: enforce` with `@agentfuse/embeddings-local` absent, installed-but-too-old, or unable to load its model. Also `agentfuse models install` when the companion package is not there. In `mode: warn` the same condition is a warning and exit 0. |
+| **4** | A configured capability is not installed | `loop_detection.semantic.provider: local` in `mode: enforce` with `@tunedness/agentfuse-embeddings-local` absent, installed-but-too-old, or unable to load its model. Also `agentfuse models install` when the companion package is not there. In `mode: warn` the same condition is a warning and exit 0. |
 | **70** | The wrapped server or the run failed | The wrapped server died under the wrap (the upstream connection closed), or the child never started at all (a spawn error before the connection). |
 
 **On exit 70 and the child's own status.** The child's exit code is **not**
@@ -916,7 +916,7 @@ agentfuse --version
 ```
 
 Plus `node --version`, your platform and architecture, and — if the semantic tier
-is involved — whether `@agentfuse/embeddings-local` is installed and at what
+is involved — whether `@tunedness/agentfuse-embeddings-local` is installed and at what
 version.
 
 **2. The startup diagnostic lines.** Everything the wrap printed on stderr before

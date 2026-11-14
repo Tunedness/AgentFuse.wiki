@@ -25,7 +25,7 @@ So detection is split by **what it needs** rather than by what it catches:
 
 | | Deterministic tier (R1/R2/R3) | Semantic tier (R4) |
 | --- | --- | --- |
-| Needs a model | no | yes — `@agentfuse/embeddings-local` |
+| Needs a model | no | yes — `@tunedness/agentfuse-embeddings-local` |
 | Needs the network | no | only once, to fetch the ~23 MB model |
 | Where it runs | **on the hot path**, inside `beforeCall` | **off the hot path**, on an async queue |
 | When the verdict lands | on the call being decided | on the **next** call of that session |

@@ -13,7 +13,7 @@ only written down is an architectural rule that drifts.
 
 ## The shape: hexagonal, with one rule doing the work
 
-The rule is: **the decision engine is pure.** `@agentfuse/core` contains the
+The rule is: **the decision engine is pure.** `@tunedness/agentfuse-core` contains the
 whole circuit breaker — policy evaluation, budget accounting, loop detection,
 breaker state, trip reports — and it knows nothing about MCP, nothing about
 files, sockets or processes, and it has no clock of its own.
@@ -24,13 +24,13 @@ flowchart LR
     A[MCP client]
   end
 
-  subgraph proxy["@agentfuse/proxy — the adapter"]
+  subgraph proxy["@tunedness/agentfuse-proxy — the adapter"]
     S["low-level Server<br/>(downstream)"]
     G["tools/call guard"]
     C["Client<br/>(upstream)"]
   end
 
-  subgraph core["@agentfuse/core — pure"]
+  subgraph core["@tunedness/agentfuse-core — pure"]
     E["FuseEngine<br/>guards · breaker · budgets · reports"]
   end
 
@@ -38,7 +38,7 @@ flowchart LR
     R["runtime: ports, report dir,<br/>approvals, telemetry"]
   end
 
-  subgraph opt["@agentfuse/embeddings-local — optional"]
+  subgraph opt["@tunedness/agentfuse-embeddings-local — optional"]
     P["ONNX embedding provider"]
   end
 
@@ -61,7 +61,7 @@ flowchart LR
   this engine, and the proxy's transport skeleton, in a shared internal package.
 - **A core that is testable without a 292 MB ONNX runtime.** The semantic tier
   consumes an injected `EmbeddingProvider`. The test suite uses
-  `HashingProvider` from `@agentfuse/core/testing` — a deterministic trigram
+  `HashingProvider` from `@tunedness/agentfuse-core/testing` — a deterministic trigram
   hash double, explicitly "not an embedding model, never configure it as a
   production provider" — which covers the queue, the window, the detector and
   the breaker hand-off with zero native code installed.
@@ -77,7 +77,7 @@ package and fails on:
 | Rule | Detail |
 | --- | --- |
 | No protocol | `@modelcontextprotocol/*` — the engine must not know MCP exists |
-| No siblings | `@agentfuse/proxy`, `@agentfuse/cli`, `@agentfuse/embeddings-local` |
+| No siblings | `@tunedness/agentfuse-proxy`, `@tunedness/agentfuse`, `@tunedness/agentfuse-embeddings-local` |
 | No I/O builtins | `node:fs`, `node:net`, `node:child_process`, `node:http(s)`, `node:dns`, `node:tls`, `node:dgram`, `node:worker_threads`, `node:os`, `node:process`, `node:readline`, `node:cluster`, `node:v8`, `node:vm`, `node:inspector` |
 | One permitted builtin | `node:crypto` only, and a separate assertion pins the set of `node:` imports to exactly `['node:crypto']` — SHA-256 is computation, not I/O |
 | One runtime dependency | the manifest's `dependencies` must equal `['zod']` |
@@ -103,10 +103,10 @@ refuses to do.
 
 | Package | Published as | Role |
 | --- | --- | --- |
-| `packages/core` | `@agentfuse/core` | The pure decision engine. Policy schema (Zod), guards, breaker, budgets, loop detection, trip reports, renderer. |
-| `packages/proxy` | `@agentfuse/proxy` | The MCP adapter: the `Server`/`Client` pair, the guarded `tools/call` path, the era classifier, the `_meta` remapper, the two serving entries. |
-| `packages/cli` | `agentfuse` | The command line and the host: policy loading, report directory, tokenizer, approval channels, OTLP exporter, process lifecycle. What `npx` downloads. |
-| `packages/embeddings-local` | `@agentfuse/embeddings-local` | **Optional.** The ONNX embedding backend. Nothing depends on it. |
+| `packages/core` | `@tunedness/agentfuse-core` | The pure decision engine. Policy schema (Zod), guards, breaker, budgets, loop detection, trip reports, renderer. |
+| `packages/proxy` | `@tunedness/agentfuse-proxy` | The MCP adapter: the `Server`/`Client` pair, the guarded `tools/call` path, the era classifier, the `_meta` remapper, the two serving entries. |
+| `packages/cli` | `@tunedness/agentfuse` | The command line and the host: policy loading, report directory, tokenizer, approval channels, OTLP exporter, process lifecycle. What `npx` downloads. |
+| `packages/embeddings-local` | `@tunedness/agentfuse-embeddings-local` | **Optional.** The ONNX embedding backend. Nothing depends on it. |
 | `bench` | *never published* | The detection corpus + replay + ROC sweep, and the latency harness. `private: true`, no `files` field. |
 
 ### The dependency-direction invariant
@@ -116,12 +116,12 @@ manifests:
 
 | Package | Declared `dependencies` |
 | --- | --- |
-| `@agentfuse/core` | `zod` **only** |
-| `@agentfuse/proxy` | `@agentfuse/core` + `@modelcontextprotocol/{server,client,core}` |
-| `agentfuse` | `@agentfuse/core`, `@agentfuse/proxy`, `yaml`, `gpt-tokenizer` |
-| `@agentfuse/embeddings-local` | `@agentfuse/core`, `onnxruntime-node`, `@huggingface/tokenizers` |
+| `@tunedness/agentfuse-core` | `zod` **only** |
+| `@tunedness/agentfuse-proxy` | `@tunedness/agentfuse-core` + `@modelcontextprotocol/{server,client,core}` |
+| `@tunedness/agentfuse` | `@tunedness/agentfuse-core`, `@tunedness/agentfuse-proxy`, `yaml`, `gpt-tokenizer` |
+| `@tunedness/agentfuse-embeddings-local` | `@tunedness/agentfuse-core`, `onnxruntime-node`, `@huggingface/tokenizers` |
 
-The sharpest edge: **the CLI never declares `@agentfuse/embeddings-local`** — not
+The sharpest edge: **the CLI never declares `@tunedness/agentfuse-embeddings-local`** — not
 in `dependencies`, not in `devDependencies`, not in `peerDependencies`, not in
 `optionalDependencies`. It finds the package at runtime through
 `import(EMBEDDINGS_PACKAGE)`, where the specifier is a runtime constant so a
@@ -323,7 +323,7 @@ plus `regime`), in the `http_request` diagnostic, and through the proxy's own
 McpGuard's decision records anticipate lifting the proxy's transport skeleton
 into a shared internal package. Keeping it clean today makes that day a **move**
 rather than a rewrite, so four modules in `packages/proxy/src` deliberately do
-not import `@agentfuse/core`:
+not import `@tunedness/agentfuse-core`:
 
 | Engine-free | What it is |
 | --- | --- |
@@ -333,7 +333,7 @@ not import `@agentfuse/core`:
 | `diagnostics.ts` | the stderr writer: prefix, rate limit, `emit()`, `block()` |
 
 `packages/proxy/src/boundary.test.ts` makes that a failing test, in four ways: no
-engine-free file imports `@agentfuse/core`; none imports a sibling that does;
+engine-free file imports `@tunedness/agentfuse-core`; none imports a sibling that does;
 every name on the list must still exist, so the list cannot rot silently; and the
 list of files that *do* import the engine is pinned to exactly
 `http-serve.ts`, `stdio-wrap.ts`, `tools-call.ts`, `trip-result.ts`. Adding a

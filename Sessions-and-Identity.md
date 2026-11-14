@@ -231,7 +231,7 @@ The contract is one baggage member:
 tunedness.session-id
 ```
 
-exported as `SESSION_BAGGAGE_KEY` from `@agentfuse/proxy`. The convention is:
+exported as `SESSION_BAGGAGE_KEY` from `@tunedness/agentfuse-proxy`. The convention is:
 
 1. **The outermost proxy resolves the session** — by whatever means it has —
    **and injects the member** into the `_meta` it passes inward.
@@ -271,7 +271,7 @@ interface SessionKeyResolution {
 ```
 
 ADR-006's consequence clause is that **a budget which is exact in one mode and
-heuristic in another must never look the same**, so `@agentfuse/proxy` exports
+heuristic in another must never look the same**, so `@tunedness/agentfuse-proxy` exports
 one function whose entire job is to say so in words —
 `describeSessionRegime(resolution)`:
 

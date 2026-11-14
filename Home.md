@@ -20,10 +20,10 @@ stderr, or a `loop_detection` event if you turn on telemetry. See
 
 ## Where the project actually stands
 
-> **v0.1.0 is prepared but not published to npm.** Every `npx @agentfuse/cli …`
+> **v0.1.0 is prepared but not published to npm.** Every `npx @tunedness/agentfuse …`
 > command in this wiki describes the intended shape of the tool, not something
 > you can run today: no release has been cut. The CLI's published name is
-> decided (ADR-011): the package is `@agentfuse/cli` and the command it
+> decided (ADR-012): the package is `@tunedness/agentfuse` and the command it
 > installs is `agentfuse`. **To try it today: clone,
 > `npm install && npm run build`, and run `node packages/cli/dist/main.js`.**
 > See [Installation](Installation) for the whole picture.

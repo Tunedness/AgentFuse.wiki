@@ -207,7 +207,7 @@ Four of them are grouped as loop codes and four as budget codes, which is how
 
 **The proxy performs no file I/O.** It hands a decision to a `writeReport` hook
 and uses whatever path comes back; the CLI owns the directory. That seam is why
-`@agentfuse/core` can stay pure and why the whole engine is testable without a
+`@tunedness/agentfuse-core` can stay pure and why the whole engine is testable without a
 filesystem.
 
 - **Where:** `report.dir`, default `.agentfuse/reports`. A relative path
@@ -297,7 +297,7 @@ Fields not in that example, because they are conditional:
   the semantic tier, `dimension`/`value`/`limit`/`ratio`/`estimate` for a budget,
   `remainingMs`/`tripCode` for an open breaker.
 
-`agentfuse` names the version of `@agentfuse/core` that wrote the file. The
+`agentfuse` names the version of `@tunedness/agentfuse-core` that wrote the file. The
 `0.0.0` above is a local build from source; a published release carries its real
 version.
 

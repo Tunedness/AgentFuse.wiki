@@ -65,7 +65,7 @@ sequenceDiagram
 
 The gateway owns the clock. The engine passes `timeoutMs`, accepts `'timeout'`
 as an answer, and supplies an `AbortSignal` that fires when the session ends or
-the breaker is reset — it arms no timer of its own, because `@agentfuse/core`'s
+the breaker is reset — it arms no timer of its own, because `@tunedness/agentfuse-core`'s
 only source of time is an injected `Clock` and it starts nothing.
 
 ## Why the prompt is on stderr
@@ -572,7 +572,7 @@ take the terminal prompt down with it: each channel gets its own attempt.
 
 **Why this differs from the semantic tier's hard error.** With
 `loop_detection.semantic.provider: local` under `mode: enforce` and the
-`@agentfuse/embeddings-local` package missing, AgentFuse refuses to start and
+`@tunedness/agentfuse-embeddings-local` package missing, AgentFuse refuses to start and
 exits 4. The reasoning there is that starting anyway would mean silently
 deciding on the operator's behalf that a *subset* of the requested protection
 was close enough.

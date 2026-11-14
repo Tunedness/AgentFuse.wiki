@@ -12,12 +12,12 @@ decided.
 
 ## The release blocker: the CLI's published name
 
-**Decided (ADR-011): the CLI is published as `@agentfuse/cli`.** The command it
-installs stays `agentfuse`. **v0.1.0 is prepared and still waiting to be
-published.**
+**Decided (ADR-012, which replaced ADR-011): the CLI is published as
+`@tunedness/agentfuse`.** The command it installs stays `agentfuse`. **v0.1.0 is
+prepared and still waiting to be published.**
 
 `npm publish --dry-run` passed cleanly for the three scoped packages and failed
-for the fourth:
+for the fourth (this was before the move to the `@tunedness` scope):
 
 ```
 npm error Cannot implicitly apply the "latest" tag because previously
@@ -26,23 +26,26 @@ published version 0.0.1 is higher than the new version 0.0.0.
 
 **The unscoped name `agentfuse` belongs to somebody else on npm.** Registered
 2026-03-07, version 0.0.1, described as *"Intelligent LLM agent cost optimization
-runtime. Coming soon."* — a placeholder squatting an adjacent problem space. The
-`@agentfuse` **scope is free** (`@agentfuse/core` returned 404), so
-`@agentfuse/core`, `@agentfuse/proxy` and `@agentfuse/embeddings-local` had no
-obstacle at all. The blocker was only the unscoped CLI name.
+runtime. Coming soon."* — a placeholder squatting an adjacent problem space.
+ADR-011 answered it by publishing the CLI as `@agentfuse/cli`, under a scope that
+looked free (`@agentfuse/core` returned 404 — but a 404 on a package name says
+nothing about who owns the scope). It was not free: npm refused to create the
+`agentfuse` organization, because that name belongs to somebody else on npm.
+That blocked all four packages, not only the CLI, so ADR-012 moved them all to
+the `@tunedness` scope.
 
 The alternatives that were measured, kept as a record:
 
 | Option | Registry status | Outcome |
 | --- | --- | --- |
-| `@agentfuse/cli` | scope is free | **Chosen.** `npx @agentfuse/cli` is longer to type. The command name stays `agentfuse` — the `bin` field is independent of the package name, so everything written in the docs as `agentfuse wrap …` keeps working. |
+| `@agentfuse/cli` | scope looked free | **Chosen in ADR-011, then replaced by `@tunedness/agentfuse` in ADR-012.** `npx @agentfuse/cli` was longer to type than the bare name. The command name stays `agentfuse` — the `bin` field is independent of the package name, so everything written in the docs as `agentfuse wrap …` keeps working. |
 | `agent-fuse` | free | Rejected: the hyphen breaks readability and invites the wrong spelling. |
 | `agentfuse-cli` | free | Rejected: unscoped, outside the scope the sibling packages share. |
 | Dispute the name | unknown | Rejected: neither the outcome nor the timeline is guaranteed. |
 
 What changes for a reader: the line that downloads the package now names
-`@agentfuse/cli` (`npx @agentfuse/cli wrap …`), and a global install is
-`npm i -g @agentfuse/cli`.
+`@tunedness/agentfuse` (`npx @tunedness/agentfuse wrap …`), and a global install is
+`npm i -g @tunedness/agentfuse`.
 After that the command is `agentfuse` again. Telemetry's `service.name`, the
 `.agentfuse/` directories, the `[agentfuse]` log prefix and the `AGENTFUSE_*`
 environment variables do not change: they name the product, not the package.
@@ -74,7 +77,7 @@ effort:
 - And the CLI could not have written it: `createBridge` wants a pre-connected
   `Client`, `createMcpHandler` lives in `@modelcontextprotocol/server`, and the
   CLI's declared dependency list is pinned by a test to four packages — the list
-  `npx @agentfuse/cli` downloads.
+  `npx @tunedness/agentfuse` downloads.
 
 **What it would take.** The entry point's home is already decided:
 `packages/proxy/src/http-serve.ts`, not the CLI, because the serving entry is
@@ -94,7 +97,7 @@ per HTTP request would *look* like it worked and would cost a process spawn per
 tool call.
 
 `@modelcontextprotocol/node` also gets reconsidered here. It was rejected for P0
-because it pulls `@hono/node-server` into the tree `npx @agentfuse/cli` downloads; on
+because it pulls `@hono/node-server` into the tree `npx @tunedness/agentfuse` downloads; on
 the day the gateway is built, the dependency belongs to the proxy package, not the
 CLI, and the calculation changes.
 

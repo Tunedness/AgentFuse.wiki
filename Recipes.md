@@ -388,7 +388,7 @@ In an MCP client's configuration:
     "reports": {
       "command": "npx",
       "args": [
-        "-y", "@agentfuse/cli", "wrap",
+        "-y", "@tunedness/agentfuse", "wrap",
         "--name", "reports",
         "--request-timeout", "600000",
         "--", "node", "/absolute/path/to/server.js"
@@ -649,7 +649,7 @@ version: 1
 mode: enforce
 loop_detection:
   semantic:
-    provider: local        # and @agentfuse/embeddings-local is not installed
+    provider: local        # and @tunedness/agentfuse-embeddings-local is not installed
 ```
 
 This is not a trap so much as a thing people discover at the worst moment: in an
@@ -665,7 +665,7 @@ The fix is one of two things, and "which" is a real decision:
 
 ```yaml
 # Either: install it and keep the tier.
-#   npm install @agentfuse/embeddings-local
+#   npm install @tunedness/agentfuse-embeddings-local
 #   agentfuse models install
 loop_detection:
   semantic:
