@@ -11,8 +11,8 @@ drift.
 For the quickstart and the feature tour, read the
 [README](https://github.com/Tunedness/AgentFuse/blob/main/README.md). For the
 commands that consume this file, see [CLI](CLI). For policies written around a
-specific problem, see [Recipes](Recipes). Note that v0.1.0 is not on npm yet —
-see [Installation](Installation) for how to run the CLI today.
+specific problem, see [Recipes](Recipes). To install the CLI, see
+[Installation](Installation).
 
 ---
 

@@ -11,10 +11,10 @@ than believe it. Second, where something is best-effort, it says best-effort;
 where something is untested or not implemented, it says that too. A security
 page that overstates is worse than no security page, because it gets trusted.
 
-> **v0.1.0 is prepared but not published to npm.** Nothing here has had the
-> exposure that a released package gets. There has been no third-party security
+> **v0.1.0 is the first release.** Nothing here has yet had the
+> exposure that real-world use brings. There has been no third-party security
 > review, no penetration test and no fuzzing campaign. See
-> [Installation](Installation) for how to run it today, and
+> [Installation](Installation) for how to install it, and
 > [Reporting a vulnerability](#11-reporting-a-vulnerability) below.
 
 ---
@@ -710,7 +710,7 @@ does not have.
 Collected in one place so it is not spread across nine sections:
 
 - **No third-party security review, penetration test or fuzzing campaign.**
-  v0.1.0 is prepared and unpublished.
+  v0.1.0 is the first release.
 - **Not a sandbox for the wrapped server.** It inherits AgentFuse's full
   environment and runs as the same user ([§2](#the-wrapped-server-is-inside-the-boundary-not-outside-it)).
 - **The socket's protection is filesystem permissions, nothing more.** Same-user

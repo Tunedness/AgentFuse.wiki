@@ -10,11 +10,10 @@ decided.
 
 ---
 
-## The release blocker: the CLI's published name
+## The package name (resolved, v0.1.0 published)
 
 **Decided (ADR-012, which replaced ADR-011): the CLI is published as
-`@tunedness/agentfuse`.** The command it installs stays `agentfuse`. **v0.1.0 is
-prepared and still waiting to be published.**
+`@tunedness/agentfuse`.** The command it installs stays `agentfuse`.
 
 `npm publish --dry-run` passed cleanly for the three scoped packages and failed
 for the fourth (this was before the move to the `@tunedness` scope):
@@ -50,8 +49,9 @@ After that the command is `agentfuse` again. Telemetry's `service.name`, the
 `.agentfuse/` directories, the `[agentfuse]` log prefix and the `AGENTFUSE_*`
 environment variables do not change: they name the product, not the package.
 
-**What is still pending.** Nothing has been published. The release itself, and
-the removal of the "not published to npm yet" notes, wait for the publish step.
+**Published, v0.1.0.** All four packages are on npm at 0.1.0 with provenance:
+`@tunedness/agentfuse`, `@tunedness/agentfuse-core`,
+`@tunedness/agentfuse-proxy` and `@tunedness/agentfuse-embeddings-local`.
 
 ---
 

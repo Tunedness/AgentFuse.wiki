@@ -24,13 +24,13 @@ untested rather than as supported.
 
 ## The npm situation, stated plainly
 
-**v0.1.0 is prepared and not published.** The release plumbing exists and has
-not been run: a changeset describing the release, and a release workflow with no
-`on: push` trigger at all — publishing is two deliberate `workflow_dispatch`
-steps (`version` opens a release pull request; `publish`, gated on a protected
-`npm` environment, uploads with npm provenance and refuses to run while any
-changeset is still pending). On top of that there was a real obstacle, and it
-has been decided (ADR-011, replaced by ADR-012):
+**v0.1.0 is published.** All four packages are on npm at 0.1.0 with npm
+provenance. The release goes out through a release workflow with no `on: push`
+trigger at all — publishing is two deliberate `workflow_dispatch` steps
+(`version` opens a release pull request; `publish`, gated on a protected `npm`
+environment, uploads with npm provenance and refuses to run while any changeset
+is still pending). Before it, there was a real obstacle, and it was decided
+(ADR-011, replaced by ADR-012):
 
 - The unscoped name **`agentfuse` on npm belongs to somebody else.** It was
   registered on 2026-03-07 at version 0.0.1, described as "Intelligent LLM agent
@@ -46,13 +46,12 @@ has been decided (ADR-011, replaced by ADR-012):
   package name. For a global install that means
   `npm i -g @tunedness/agentfuse`, after which you type `agentfuse …`.
 
-Every `npx @tunedness/agentfuse …` line in this wiki and in the README is the shape of
-the command once the release is cut. It has not been cut yet, so today use
-route 1 below.
+Every `npx @tunedness/agentfuse …` line in this wiki and in the README runs
+against the published package.
 
 ## Three ways to get it
 
-### 1. Clone and build — the only route that works today
+### 1. Clone and build — for development
 
 ```sh
 git clone https://github.com/Tunedness/AgentFuse.git
@@ -77,7 +76,7 @@ alias agentfuse="node $PWD/packages/cli/dist/main.js"
 > [The optional semantic tier](#the-optional-semantic-tier) below; the
 > repository's own CI sets the variable workflow-wide for exactly this reason.
 
-### 2. `npx`, once a release exists — the intended shape
+### 2. `npx` — the quickest way
 
 ```sh
 npx @tunedness/agentfuse init
@@ -85,10 +84,9 @@ npx @tunedness/agentfuse wrap --name filesystem -- \
   npx -y @modelcontextprotocol/server-filesystem /srv/projects
 ```
 
-This is what the README's quickstart assumes. It will not work until the release
-is published.
+This is what the README's quickstart assumes.
 
-### 3. Global install — also once published
+### 3. Global install
 
 ```sh
 npm install -g @tunedness/agentfuse
@@ -110,10 +108,8 @@ agentfuse init          # writes ./fusepolicy.yaml, mode: warn
 agentfuse validate      # exits 0 and prints what the policy resolves to
 ```
 
-From a clone, `--version` prints `agentfuse 0.0.0 (core 0.0.0, proxy 0.0.0)`.
-That is correct and not a broken build: versions are held at `0.0.0` in the
-repository until a release is cut, precisely because the release has not been
-cut.
+From the published package, `--version` prints
+`agentfuse 0.1.0 (core 0.1.0, proxy 0.1.0)`.
 
 `validate` is the check worth reading closely. On a freshly written starter
 policy it prints:

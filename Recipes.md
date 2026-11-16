@@ -7,8 +7,8 @@ something.
 Every fragment on this page is a complete, valid policy: each was checked with
 `agentfuse validate` against the built CLI. Paste one into `fusepolicy.yaml` and
 it will load. For what each key means, see [Configuration](Configuration); for
-the commands, [CLI](CLI). v0.1.0 is not on npm yet — see
-[Installation](Installation) for how to run the CLI today.
+the commands, [CLI](CLI). To install the CLI, see
+[Installation](Installation).
 
 ---
 

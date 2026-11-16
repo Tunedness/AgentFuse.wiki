@@ -4,8 +4,7 @@ The complete command reference. Eight commands: `wrap`, `serve`, `init`,
 `validate`, `report`, `approve`, `deny`, `models install`.
 
 Every flag and every line of output on this page was taken from the built CLI,
-not paraphrased. The examples write `agentfuse`; v0.1.0 is not published to npm
-yet, so today that is `node packages/cli/dist/main.js` — see
+not paraphrased. The examples write `agentfuse`; install it as described in
 [Installation](Installation).
 
 For the policy file those commands read, see [Configuration](Configuration).

@@ -483,14 +483,15 @@ platform's Control Plane rather than here. See [Roadmap](Roadmap).
 
 ---
 
-### 16. v0.1.0 is prepared but not published to npm
+### 16. v0.1.0 is the first release
 
-Every `npx @tunedness/agentfuse …` line in this wiki describes the intended shape of the
-command rather than something you can run today. To try it now: clone,
-`npm install && npm run build`, and run `node packages/cli/dist/main.js`.
+v0.1.0 is published on npm as `@tunedness/agentfuse` and its three sibling
+packages, with npm provenance. It is a first release: the other limitations on
+this page apply to it as written.
 
-[Installation](Installation) is the authoritative page for this, including the
-naming decision behind it (`@tunedness/agentfuse`, ADR-012). It is not repeated here.
+[Installation](Installation) is the authoritative page for installing it,
+including the naming decision behind the package name (`@tunedness/agentfuse`,
+ADR-012). It is not repeated here.
 
 ---
 

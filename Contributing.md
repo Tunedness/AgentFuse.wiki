@@ -389,14 +389,14 @@ Things worth knowing before you touch the release path:
   confirms no tarball carries `.test.`, `src/testing/`, `.map`, `.tsbuildinfo`,
   `.onnx` or `bench/`.
 
-### Before any release: the name is decided, the release is pending
+### The name is decided and v0.1.0 is published
 
 **The CLI's published name is decided (ADR-012, which replaced ADR-011):
 `@tunedness/agentfuse`.** The unscoped npm name `agentfuse` belongs to somebody
 else, and so does the `@agentfuse` scope, so every package ships in the
 `@tunedness` scope; the command the CLI installs stays `agentfuse`. The name no
-longer blocks anything. What remains is the release steps themselves: nothing
-has been published yet. [Roadmap](Roadmap) keeps the
+longer blocks anything. v0.1.0 is published on npm.
+[Roadmap](Roadmap) keeps the
 measured alternatives as a record.
 
 The release path was also verified end to end once already, from outside the
@@ -404,4 +404,4 @@ repository: all four packages were `npm pack`ed, installed into a directory that
 never sees the workspace, and driven with a raw JSON-RPC client. That step catches
 a broken `exports` map, a missing `bin`, or a file that fell out of `files` — which
 is the class of bug that only appears *after* publishing. It is worth repeating
-before a real release rather than trusting the memory of it.
+before each later release rather than trusting the memory of it.
