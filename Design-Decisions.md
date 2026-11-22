@@ -328,14 +328,12 @@ the tool states which regime is in force in its report and its log. The
 eventual home is the `tunedness.*` schema package the telemetry contract
 anticipates.
 
-**A recorded tension, not yet resolved in the SSOT.** The ADR's prose says that on
-legacy HTTP, "if the request carries `Mcp-Session-Id`, that is used" — while the
-same ADR defines the baggage member as the chaining contract that inner proxies
-adopt. With both present, letting a transport-level id override baggage makes the
-contract meaningless. The implementation uses
-`traceparent → baggage → Mcp-Session-Id → clientInfo+address`. Per umbrella
-ADR-002 the code did not change the ADR on its own; it recorded the tension and
-left it for a clarifying amendment.
+**The tension that was recorded here is resolved.** The ADR's earlier prose said
+that on legacy HTTP a present `Mcp-Session-Id` is used, while the same ADR defined
+the baggage member as the chaining contract inner proxies adopt. The ADR now
+states that `Mcp-Session-Id` sits *below* baggage on purpose and gives the reason
+(see the paragraph that follows the HTTP ladder, above the Consequence). The implementation's ladder,
+`traceparent → baggage → Mcp-Session-Id → clientInfo+address`, and the record agree.
 
 ### ADR-007 · Budget accounting is an estimate, and says so
 

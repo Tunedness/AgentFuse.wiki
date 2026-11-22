@@ -316,14 +316,14 @@ distribution unit, and the telemetry is already emitted into the shared
 
 ## Smaller things the build left open
 
-- **The session-ladder tension in the decision records.** ADR-006's prose says
-  that on legacy HTTP a present `Mcp-Session-Id` is used, while the same record
-  defines the `tunedness.session-id` baggage member as the cross-tool chaining
-  contract that inner proxies adopt. With both present, a transport-level id
-  overriding baggage makes the contract meaningless. The implementation uses
-  `traceparent → baggage → Mcp-Session-Id → clientInfo+address`. Per umbrella
-  ADR-002 the code recorded the tension rather than amending the record on its
-  own; it deserves a clarifying amendment.
+- **The session-ladder tension in the decision records — resolved.** ADR-006 now
+  says outright that `Mcp-Session-Id` sits *below* the `baggage` member, and why:
+  the baggage entry is the cross-tool chaining contract and defines one session
+  for the whole chain, while `Mcp-Session-Id` only identifies a single transport
+  hop, so an inner proxy has to adopt the outer one's resolution rather than
+  prefer its own transport's id. The implementation's ladder
+  (`traceparent → baggage → Mcp-Session-Id → clientInfo+address`) and the record
+  now agree.
 - **Whether `--reset` should reach `half_open` instead of `closed`.** ADR-009
   settled this in favour of `closed`, and the implementation and the command's own
   output say so. The alternative reading — the operator opens the circuit but every

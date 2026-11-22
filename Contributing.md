@@ -348,9 +348,10 @@ npm run changeset
 
 Then, as two `workflow_dispatch` steps that can be days apart:
 
-1. **`step: version`** — runs `npx changeset version`, which consumes
-   `.changeset/*.md`, bumps the manifests and writes the changelogs, then opens a
-   pull request. Nothing is published. **That diff is the release notes; read it as
+1. **`step: version`** — runs `npm run version`, which is `changeset version`
+   (consumes `.changeset/*.md`, bumps the manifests, writes the changelogs)
+   followed by `scripts/sync-versions.mjs` (carries the new numbers over to the
+   exported `*_VERSION` constants), then opens a pull request. Nothing is published. **That diff is the release notes; read it as
    such.**
 2. **`step: publish`** — after that pull request is merged, uploads the four
    packages with `npx changeset publish`.
@@ -375,8 +376,11 @@ Things worth knowing before you touch the release path:
   carry versions nobody reviewed.
 - **The exported `*_VERSION` constants are separate declarations from the manifest
   versions**, deliberately, so no package reads JSON at runtime. `changeset
-  version` moves only the manifests, so the constants in `src/` have to follow.
-  `packaging.test.ts` fails until they agree — which is exactly right: an
+  version` moves only the manifests, so `npm run version` follows it with
+  `scripts/sync-versions.mjs`, which rewrites the constants in `src/`. If you
+  ever bump a manifest by hand, run that script yourself;
+  `npm run versions:check` reports drift without writing anything (it is not wired
+  into CI yet). `packaging.test.ts` fails until they agree — which is exactly right: an
   `agentfuse 0.1.0` that reports `0.0.0` in its own trip reports is worse than a
   red build.
 - **The `pack` job is a receipt, not the check.** `packaging.test.ts` already
